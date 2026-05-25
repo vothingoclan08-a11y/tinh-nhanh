@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thử Thách Toán Tốc Độ - 32 Câu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Quicksand:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. THE SETUP */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #cbd5e1;
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr;
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px 0;
+            place-items: center;
+        }
+
+        .slide-container {
+            align-items: center;
+            background-color: #F0FDF4;
+            background-image: radial-gradient(#10B981 1px, transparent 1px);
+            background-size: 30px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            font-family: 'Nunito', sans-serif;
+            height: 720px;
+            justify-content: center;
+            overflow: hidden;
+            padding: 50px;
+            position: relative;
+            width: 1280px;
+        }
+
+        .slide-container::before {
+            content: '';
+            height: 100%;
+            left: 0;
+            position: absolute;
+            top: 0;
+            width: 100%;
+            z-index: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(240,253,244,0.85) 100%);
+        }
+
+        .slide-container > * {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        /* 2. TYPOGRAPHY & LAYOUTS */
+        .slide-container h1 {
+            font-size: 80px;
+            text-align: center;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 800;
+            color: #10B981;
+            margin: 0;
+            text-shadow: 2px 2px 0px #fff, -2px -2px 0px #fff, 2px -2px 0px #fff, -2px 2px 0px #fff;
+        }
+
+        .slide-container .slide-title {
+            font-size: 46px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            color: #1E293B;
+            margin: 0 0 30px 0;
+            text-align: left;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .slide-container .subtitle {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 20px auto;
+            text-align: center;
+            color: #F59E0B;
+        }
+
+        .content-area {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .title-layout {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .section-title-layout {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+        }
+
+        .section-title-layout h2 {
+            font-size: 80px;
+            font-family: 'Quicksand', sans-serif;
+            color: #10B981;
+            margin: 0 0 20px 0;
+        }
+
+        .section-title-layout p {
+            font-size: 36px;
+            font-weight: 700;
+            color: #F59E0B;
+            margin: 0 auto;
+        }
+
+        .section-title-layout hr {
+            background-color: #F59E0B;
+            border: none;
+            height: 8px;
+            border-radius: 4px;
+            margin: 40px auto;
+            width: 150px;
+        }
+
+        /* 3. QUESTION SLIDE SPECIFICS */
+        .round-badge {
+            background: #10B981;
+            color: #fff;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 24px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 800;
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+            z-index: 2;
+        }
+
+        .round-badge.v2 { background: #3B82F6; box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3); }
+        .round-badge.v3 { background: #EC4899; box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3); }
+
+        .question-card {
+            background: #fff;
+            border: 5px solid #10B981;
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            width: 75%;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            margin: 0 auto;
+        }
+
+        .question-card.v2 { border-color: #3B82F6; }
+        .question-card.v3 { border-color: #EC4899; }
+
+        .q-number {
+            font-size: 32px;
+            color: #64748B;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* MathML Styling */
+        math {
+            display: math;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            color: #1E293B;
+        }
+
+        .question-card > math {
+            font-size: 90px;
+        }
+
+        math mo {
+            margin: 0 15px;
+            color: #F59E0B;
+        }
+        
+        math mfrac {
+            margin: 0 10px;
+        }
+
+        /* 4. REVEAL BUTTON (Native HTML details/summary) */
+        details.answer-reveal {
+            margin-top: 40px;
+            width: 100%;
+            text-align: center;
+        }
+
+        summary.reveal-btn {
+            background-color: #F59E0B;
+            color: #fff;
+            padding: 18px 50px;
+            font-size: 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            list-style: none;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            font-family: 'Quicksand', sans-serif;
+            box-shadow: 0 8px 15px rgba(245, 158, 11, 0.3);
+            transition: transform 0.1s;
+        }
+
+        summary.reveal-btn::-webkit-details-marker {
+            display: none;
+        }
+
+        summary.reveal-btn:active {
+            transform: scale(0.98);
+        }
+
+        .answer-content {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 3px dashed #E2E8F0;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .answer-content math {
+            font-size: 80px;
+            color: #EF4444;
+        }
+
+        /* 5. OTHER LAYOUTS */
+        .two-column {
+            align-items: center;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            width: 100%;
+        }
+
+        .image-wrapper {
+            border-radius: 20px;
+            height: 450px;
+            max-width: 100%;
+            overflow: hidden;
+            width: 100%;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border: 4px solid #fff;
+            background-color: #fff;
+        }
+
+        .image-wrapper img {
+            height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            width: 100%;
+        }
+
+        .bullet-list {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 8px solid #F59E0B;
+        }
+
+        .bullet-list ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .bullet-list li {
+            margin-bottom: 25px;
+            padding-left: 45px;
+            position: relative;
+            font-weight: 700;
+            color: #334155;
+            font-size: 24px;
+        }
+
+        .bullet-list i {
+            color: #10B981;
+            font-size: 28px;
+            left: 0;
+            margin-top: 2px;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Title_Slide -->
+<div class="slide-container" id="slide1">
+    <div class="title-layout">
+        <div style="background: #fff; padding: 50px 100px; border-radius: 40px; box-shadow: 0 15px 35px rgba(16, 185, 129, 0.2); border: 4px dashed #10B981;">
+            <h1>Toán Học Tốc Độ</h1>
+            <p class="subtitle"><i class="fa-solid fa-bolt" style="color: #F59E0B; margin-right: 10px;"></i> Thử Thách 32 Câu Hỏi</p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 2: Rules -->
+<div class="slide-container" id="slide2">
+    <h2 class="slide-title"><i class="fa-solid fa-list-check" style="color: #F59E0B;"></i> Thể Lệ Cuộc Thi</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <div class="bullet-list">
+                    <ul>
+                        <li><i class="fa-solid fa-stopwatch"></i> Mỗi câu hỏi có 1 slide riêng, nhẩm thật nhanh trong 5 giây.</li>
+                        <li><i class="fa-solid fa-brain"></i> Tuyệt đối không dùng nháp, chỉ dùng trí não!</li>
+                        <li><i class="fa-solid fa-pen-to-square"></i> Viết đáp án vào bảng con hoặc giấy thi.</li>
+                        <li><i class="fa-solid fa-eye"></i> Bấm "Xem Đáp Án" để kiểm tra kết quả ngay lập tức.</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="image-wrapper">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/14347460297373502240" alt="Đồng hồ và tốc độ">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== VÒNG 1 ==================== -->
+<div class="slide-container" id="slide3">
+    <div class="section-title-layout">
+        <i class="fa-solid fa-rocket" style="font-size: 100px; color: #10B981; margin-bottom: 20px;"></i>
+        <h2>Vòng 1: Khởi Động</h2>
+        <hr>
+        <p>10 câu Số nguyên cơ bản</p>
+    </div>
+</div>
+
+<div class="slide-container" id="slide4"><div class="round-badge">Vòng 1</div>
+    <div class="content-area">
+        <div class="question-card">
+            <div class="q-number">Câu hỏi 01</div>
+            <math display="math"><mn>15</mn><mo>+</mo><mn>27</mn></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mn>42</mn></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide5"><div class="round-badge">Vòng 1</div>
+    <div class="content-area">
+        <div class="question-card">
+            <div class="q-number">Câu hỏi 02</div>
+            <math display="math"><mn>45</mn><mo>-</mo><mn>19</mn></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mn>26</mn></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide6"><div class="round-badge">Vòng 1</div>
+    <div class="content-area">
+        <div class="question-card">
+            <div class="q-number">Câu hỏi 03</div>
+            <math display="math"><mo>-</mo><mn>12</mn><mo>+</mo><mn>30</mn></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mn>18</mn></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide7"><div class="round-badge">Vòng 1</div>
+    <div class="content-area">
+        <div class="question-card">
+            <div class="q-number">Câu hỏi 04</div>
+            <math display="math"><mn>50</mn><mo>-</mo><mo>(</mo><mo>-</mo><mn>15</mn><mo>)</mo></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mn>65</mn></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide8"><div class="round-badge">Vòng 1</div>
+    <div class="content-area">
+        <div class="question-card">
+            <div class="q-number">Câu hỏi 05</div>
+            <math display="math"><mo>-</mo><mn>8</mn><mo>-</mo><mn>14</mn></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mo>-</mo><mn>22</mn></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide9"><div class="round-badge">Vòng 1</div>
+    <div class="content-area">
+        <div class="question-card">
+            <div class="q-number">Câu hỏi 06</div>
+            <math display="math"><mn>25</mn><mo>+</mo><mn>37</mn><mo>+</mo><mn>75</mn></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mn>137</mn></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide10"><div class="round-badge">Vòng 1</div>
+    <div class="content-area">
+        <div class="question-card">
+            <div class="q-number">Câu hỏi 07</div>
+            <math display="math"><mn>123</mn><mo>-</mo><mn>45</mn><mo>-</mo><mn>23</mn></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mn>55</mn></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide11"><div class="round-badge">Vòng 1</div>
+    <div class="content-area">
+        <div class="question-card">
+            <div class="q-number">Câu hỏi 08</div>
+            <math display="math"><mo>-</mo><mn>50</mn><mo>+</mo><mn>17</mn><mo>+</mo><mn>50</mn></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mn>17</mn></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide12"><div class="round-badge">Vòng 1</div>
+    <div class="content-area">
+        <div class="question-card">
+            <div class="q-number">Câu hỏi 09</div>
+            <math display="math"><mn>88</mn><mo>-</mo><mo>(</mo><mo>-</mo><mn>12</mn><mo>)</mo><mo>+</mo><mn>20</mn></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mn>120</mn></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide13"><div class="round-badge">Vòng 1</div>
+    <div class="content-area">
+        <div class="question-card">
+            <div class="q-number">Câu hỏi 10</div>
+            <math display="math"><mn>105</mn><mo>-</mo><mn>200</mn><mo>+</mo><mn>95</mn></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mn>0</mn></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== VÒNG 2 ==================== -->
+<div class="slide-container" id="slide14">
+    <div class="section-title-layout">
+        <i class="fa-solid fa-chart-pie" style="font-size: 100px; color: #3B82F6; margin-bottom: 20px;"></i>
+        <h2 style="color: #3B82F6;">Vòng 2: Tăng Tốc</h2>
+        <hr style="background-color: #3B82F6;">
+        <p>10 câu Phân số cơ bản</p>
+    </div>
+</div>
+
+<div class="slide-container" id="slide15"><div class="round-badge v2">Vòng 2</div>
+    <div class="content-area">
+        <div class="question-card v2">
+            <div class="q-number">Câu hỏi 11</div>
+            <math display="math"><mfrac><mn>3</mn><mn>7</mn></mfrac><mo>+</mo><mfrac><mn>4</mn><mn>7</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mn>1</mn></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide16"><div class="round-badge v2">Vòng 2</div>
+    <div class="content-area">
+        <div class="question-card v2">
+            <div class="q-number">Câu hỏi 12</div>
+            <math display="math"><mfrac><mn>5</mn><mn>9</mn></mfrac><mo>-</mo><mfrac><mn>2</mn><mn>9</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide17"><div class="round-badge v2">Vòng 2</div>
+    <div class="content-area">
+        <div class="question-card v2">
+            <div class="q-number">Câu hỏi 13</div>
+            <math display="math"><mfrac><mrow><mo>-</mo><mn>1</mn></mrow><mn>5</mn></mfrac><mo>+</mo><mfrac><mn>6</mn><mn>5</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mn>1</mn></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide18"><div class="round-badge v2">Vòng 2</div>
+    <div class="content-area">
+        <div class="question-card v2">
+            <div class="q-number">Câu hỏi 14</div>
+            <math display="math"><mfrac><mn>8</mn><mn>11</mn></mfrac><mo>-</mo><mfrac><mn>10</mn><mn>11</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mfrac><mrow><mo>-</mo><mn>2</mn></mrow><mn>11</mn></mfrac></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide19"><div class="round-badge v2">Vòng 2</div>
+    <div class="content-area">
+        <div class="question-card v2">
+            <div class="q-number">Câu hỏi 15</div>
+            <math display="math"><mfrac><mn>7</mn><mn>10</mn></mfrac><mo>+</mo><mfrac><mn>3</mn><mn>10</mn></mfrac><mo>-</mo><mfrac><mn>1</mn><mn>10</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mfrac><mn>9</mn><mn>10</mn></mfrac></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide20"><div class="round-badge v2">Vòng 2</div>
+    <div class="content-area">
+        <div class="question-card v2">
+            <div class="q-number">Câu hỏi 16</div>
+            <math display="math"><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide21"><div class="round-badge v2">Vòng 2</div>
+    <div class="content-area">
+        <div class="question-card v2">
+            <div class="q-number">Câu hỏi 17</div>
+            <math display="math"><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>-</mo><mfrac><mn>1</mn><mn>6</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide22"><div class="round-badge v2">Vòng 2</div>
+    <div class="content-area">
+        <div class="question-card v2">
+            <div class="q-number">Câu hỏi 18</div>
+            <math display="math"><mfrac><mn>3</mn><mn>5</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>10</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mfrac><mn>7</mn><mn>10</mn></mfrac></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide23"><div class="round-badge v2">Vòng 2</div>
+    <div class="content-area">
+        <div class="question-card v2">
+            <div class="q-number">Câu hỏi 19</div>
+            <math display="math"><mfrac><mrow><mo>-</mo><mn>1</mn></mrow><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>3</mn><mn>8</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mfrac><mn>1</mn><mn>8</mn></mfrac></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide24"><div class="round-badge v2">Vòng 2</div>
+    <div class="content-area">
+        <div class="question-card v2">
+            <div class="q-number">Câu hỏi 20</div>
+            <math display="math"><mfrac><mn>5</mn><mn>6</mn></mfrac><mo>-</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== VÒNG 3 ==================== -->
+<div class="slide-container" id="slide25">
+    <div class="section-title-layout">
+        <i class="fa-solid fa-fire" style="font-size: 100px; color: #EC4899; margin-bottom: 20px;"></i>
+        <h2 style="color: #EC4899;">Vòng 3: Bứt Phá</h2>
+        <hr style="background-color: #EC4899;">
+        <p>12 câu Hỗn hợp số nguyên & phân số</p>
+    </div>
+</div>
+
+<div class="slide-container" id="slide26"><div class="round-badge v3">Vòng 3</div>
+    <div class="content-area">
+        <div class="question-card v3">
+            <div class="q-number">Câu hỏi 21</div>
+            <math display="math"><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide27"><div class="round-badge v3">Vòng 3</div>
+    <div class="content-area">
+        <div class="question-card v3">
+            <div class="q-number">Câu hỏi 22</div>
+            <math display="math"><mn>2</mn><mo>-</mo><mfrac><mn>3</mn><mn>4</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mfrac><mn>5</mn><mn>4</mn></mfrac></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide28"><div class="round-badge v3">Vòng 3</div>
+    <div class="content-area">
+        <div class="question-card v3">
+            <div class="q-number">Câu hỏi 23</div>
+            <math display="math"><mo>-</mo><mn>5</mn><mo>+</mo><mfrac><mn>1</mn><mn>5</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mfrac><mrow><mo>-</mo><mn>24</mn></mrow><mn>5</mn></mfrac></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide29"><div class="round-badge v3">Vòng 3</div>
+    <div class="content-area">
+        <div class="question-card v3">
+            <div class="q-number">Câu hỏi 24</div>
+            <math display="math"><mfrac><mn>3</mn><mn>2</mn></mfrac><mo>-</mo><mn>1</mn></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide30"><div class="round-badge v3">Vòng 3</div>
+    <div class="content-area">
+        <div class="question-card v3">
+            <div class="q-number">Câu hỏi 25</div>
+            <math display="math"><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mfrac><mn>5</mn><mn>6</mn></mfrac></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide31"><div class="round-badge v3">Vòng 3</div>
+    <div class="content-area">
+        <div class="question-card v3">
+            <div class="q-number">Câu hỏi 26</div>
+            <math display="math"><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>-</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide32"><div class="round-badge v3">Vòng 3</div>
+    <div class="content-area">
+        <div class="question-card v3">
+            <div class="q-number">Câu hỏi 27</div>
+            <math display="math"><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>-</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide33"><div class="round-badge v3">Vòng 3</div>
+    <div class="content-area">
+        <div class="question-card v3">
+            <div class="q-number">Câu hỏi 28</div>
+            <math display="math"><mn>100</mn><mo>-</mo><mfrac><mn>50</mn><mn>2</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mn>75</mn></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide34"><div class="round-badge v3">Vòng 3</div>
+    <div class="content-area">
+        <div class="question-card v3">
+            <div class="q-number">Câu hỏi 29</div>
+            <math display="math"><mfrac><mn>99</mn><mn>100</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>100</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mn>1</mn></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide35"><div class="round-badge v3">Vòng 3</div>
+    <div class="content-area">
+        <div class="question-card v3">
+            <div class="q-number">Câu hỏi 30</div>
+            <math display="math"><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mn>1</mn></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide36"><div class="round-badge v3">Vòng 3</div>
+    <div class="content-area">
+        <div class="question-card v3">
+            <div class="q-number">Câu hỏi 31</div>
+            <math display="math"><mfrac><mn>4</mn><mn>3</mn></mfrac><mo>-</mo><mn>1</mn></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide37"><div class="round-badge v3">Vòng 3</div>
+    <div class="content-area">
+        <div class="question-card v3">
+            <div class="q-number">Câu hỏi 32</div>
+            <math display="math"><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>+</mo><mfrac><mn>4</mn><mn>5</mn></mfrac><mo>-</mo><mn>1</mn></math>
+            <details class="answer-reveal">
+                <summary class="reveal-btn"><i class="fa-solid fa-eye"></i> Xem Đáp Án</summary>
+                <div class="answer-content"><math display="math"><mo>=</mo><mn>0</mn></math></div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 38: Ending -->
+<div class="slide-container" id="slide38">
+    <h2 class="slide-title"><i class="fa-solid fa-medal" style="color: #F59E0B;"></i> Hoàn Thành Thử Thách!</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <div class="bullet-list">
+                    <ul style="border-left-color: #10B981;">
+                        <li><i class="fa-solid fa-check-circle" style="color: #F59E0B;"></i> Tuyệt vời! Các bạn đã vượt qua 32 câu hỏi thử thách giới hạn tính toán của bản thân.</li>
+                        <li><i class="fa-solid fa-star" style="color: #F59E0B;"></i> Tổng kết số điểm và ghi nhận sự tiến bộ.</li>
+                        <li><i class="fa-solid fa-arrow-trend-up" style="color: #F59E0B;"></i> Rèn luyện tính nhẩm mỗi ngày giúp não bộ nhạy bén và phát triển tư duy logic vượt trội!</li>
+                    </ul>
+                </div>
+            </div>
+            <div>
+                <div class="image-wrapper" style="border-color: #F59E0B;">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/3168937181489551625" alt="Cúp vàng chiến thắng">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+```
